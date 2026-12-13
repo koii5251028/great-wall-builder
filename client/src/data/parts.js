@@ -173,5 +173,6 @@ export const COLORS = [
   { id: 'tan', hex: '#c9a87c', name: 'Tan' },
   { id: 'beige', hex: '#ddd1ba', name: 'Beige' },
   { id: 'brown', hex: '#8b6f56', name: 'Brown' },
+  { id: 'red', hex: '#9e2f25', name: 'Red lacquer' },
 ]
 export const COLOR_BY_ID = Object.fromEntries(COLORS.map((c) => [c.id, c]))
