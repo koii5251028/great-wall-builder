@@ -8,7 +8,7 @@ import Gallery from './components/Gallery.jsx'
 import StoryPage from './components/StoryPage.jsx'
 import InstructionPanel from './components/InstructionPanel.jsx'
 import { buildSteps } from './lib/steps.js'
-import { getSession, logout } from './lib/api.js'
+import { getSession, logout, wakeServer } from './lib/api.js'
 import { PARTS, PART_BY_ID, COLORS } from './data/parts.js'
 import { newId } from './lib/placement.js'
 import { buildDemoTower } from './data/demoTower.js'
@@ -37,6 +37,17 @@ export default function App() {
   const [session, setSession] = useState(getSession) // { token, username } or null
   const [dialog, setDialog] = useState(null) // 'auth' | 'save' | 'gallery' | null
   const [openedTitle, setOpenedTitle] = useState('') // title of a build loaded from the gallery
+
+  // wake the free back end as soon as the site opens
+  useEffect(() => wakeServer(), [])
+
+  // true while a request to the back end has been waiting more than 3 seconds
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const onSlow = (e) => setSlow(e.detail)
+    window.addEventListener('api-slow', onSlow)
+    return () => window.removeEventListener('api-slow', onSlow)
+  }, [])
 
   // keep a local copy so a refresh doesn't lose the build
   useEffect(() => {
@@ -295,6 +306,11 @@ export default function App() {
           }}
           onClose={() => setDialog(null)}
         />
+      )}
+      {slow && (
+        <p className="toast" role="status">
+          Starting the server. On the free plan this can take up to a minute.
+        </p>
       )}
     </div>
   )

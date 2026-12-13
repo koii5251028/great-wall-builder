@@ -5,6 +5,12 @@ building-block kit designed under a National Undergraduate Innovation Training P
 at Tianjin University. Users assemble Great Wall parts on a 20 mm grid, learn what each
 part does, and replay any build as step-by-step instructions.
 
+**Live site:** https://great-wall-builder.vercel.app
+(front end on Vercel, API on Render, data on MongoDB Atlas. The API is on a free
+plan and sleeps when idle, so the first login or gallery load can take up to a minute.)
+
+**Stack:** React, Vite, three.js (React Three Fiber), Node.js, Express, MongoDB (Mongoose), JWT, bcrypt.
+
 ## Run it
 
 Needs Node.js 20 or later and a MongoDB database (MongoDB Atlas free tier works).
@@ -68,5 +74,7 @@ the saved model and its instruction manual — the replay simply shows the first
 - [x] Part info cards
 - [x] Instruction replay
 - [x] Backend (Express + MongoDB): accounts, saved builds, public gallery
-- [ ] Deployment
+- [x] Deployment (Vercel + Render + MongoDB Atlas)
+- [ ] Stability check, so overhanging bricks fall
+- [ ] Docker setup for local development
 - [ ] Import the original SketchUp models (glTF) for true part shapes

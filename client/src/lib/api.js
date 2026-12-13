@@ -26,11 +26,33 @@ function setSession(s) {
   }
 }
 
+// The free back end sleeps when nobody uses it and takes up to a minute to
+// wake. If a request is still waiting after 3 seconds, tell the page so it
+// can explain the wait instead of looking broken.
+let waiting = 0
+function setSlow(slow) {
+  window.dispatchEvent(new CustomEvent('api-slow', { detail: slow }))
+}
+
+// Called once when the site opens, so the back end starts waking up early.
+export function wakeServer() {
+  fetch(BASE + '/api/health').catch(() => {})
+}
+
 async function request(path, { method = 'GET', body } = {}) {
   const headers = { 'Content-Type': 'application/json' }
   const session = getSession()
   if (session) headers.Authorization = `Bearer ${session.token}`
-  const res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  waiting += 1
+  const timer = setTimeout(() => setSlow(true), 3000)
+  let res
+  try {
+    res = await fetch(BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  } finally {
+    clearTimeout(timer)
+    waiting -= 1
+    if (waiting === 0) setSlow(false)
+  }
   if (res.status === 204) return null
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)

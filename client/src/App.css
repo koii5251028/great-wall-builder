@@ -184,3 +184,6 @@ button.large { padding: 10px 22px; font-size: 16px; }
   .process li { padding-left: 52px; }
   .photo-row { grid-template-columns: 1fr; }
 }
+
+/* shown while the free back end wakes up */
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 30; transform: translateX(-50%); margin: 0; padding: 10px 16px; background: var(--ink); color: #fff; font-size: 14px; border-radius: 3px; }
